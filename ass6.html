@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADD LIST</title>
+<style>
+  body {
+    font-family: Arial;
+  }
+  h2 {
+    color: blue;
+  }
+  button {
+    margin-left: 5px;
+  }
+ol {
+    padding-left: 20px;
+    margin-top: 15px;
+    list-style-type: decimal;
+}
+  li {
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+    list-style-position: inside;
+  }
+  .delete-btn {
+    background-color: crimson;
+    color: white;
+    border: none;
+    padding: 5px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  .delete-btn:hover {
+    background-color: darkred;
+  }
+  .delete-button {
+    background-color: blue;
+    color: white;
+    padding: 5px 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .delete-button:hover {
+    background-color: darkred;
+  }
+</style>
+</head>
+<body style="background-color: mediumpurple;">
+    <h1 style="color: blue;">add list:</h1>
+    <input type="text" id="inputItem" placeholder="Enter an item">
+    <button onclick="addItem()" style="background-color: blue; color: white; padding: 5px 5px; border: none; border-radius: 5px;">Add Item</button>
+    <ol id="itemList"></ol>
+    <script>
+        function addItem() {
+            const input = document.getElementById('inputItem');
+            const list = document.getElementById('itemList');
+            if (input.value.trim() !== '') {
+                const li = document.createElement('li');
+                li.textContent = input.value;
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.onclick = function() {
+                    list.removeChild(li);
+                };
+                li.appendChild(deleteBtn);
+                list.appendChild(li);
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html> 
